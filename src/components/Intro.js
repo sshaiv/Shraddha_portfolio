@@ -1,8 +1,9 @@
+
+
 // src/components/Intro.js
 import React, { useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { ReactTyped } from 'react-typed';
-// Import your image (adjust path as needed)
 import profileImage from '../assets/images/men.jpg';
 
 const Intro = ({ setActiveSection }) => {
@@ -49,10 +50,9 @@ const Intro = ({ setActiveSection }) => {
                     className="avatar-container"
                 >
                     <div className="avatar">
-                        {/* Replace the avatar-image div with actual image */}
                         <img
                             src={profileImage}
-                            alt="Profile"
+                            alt="Shraddha Shaiv"
                             className="avatar-image"
                         />
                         <div className="avatar-glow"></div>
@@ -60,16 +60,16 @@ const Intro = ({ setActiveSection }) => {
                 </motion.div>
 
                 <h1 className="intro-title">
-                    Hi, I'm <span className="highlight">Developer</span>
+                    Hi, I'm <span className="highlight">Shraddha Shaiv</span>
                 </h1>
 
                 <div className="intro-subtitle">
                     <ReactTyped
                         strings={[
-                            'Full Stack Developer',
-                            'UI/UX Designer',
-                            'React Specialist',
-                            'Problem Solver'
+                            'Flutter Developer',
+                            'Next.js Developer',
+                            'Healthcare App Specialist',
+                            'Full Stack Developer'
                         ]}
                         typeSpeed={50}
                         backSpeed={30}
@@ -83,8 +83,10 @@ const Intro = ({ setActiveSection }) => {
                     animate={{ opacity: 1 }}
                     transition={{ delay: 1 }}
                 >
-                    I create beautiful, functional, and user-friendly web experiences
-                    with modern technologies and best practices.
+                    I’m a passionate Flutter and Next.js Developer with 1.5+ year of experience
+                    building healthcare applications like EMR systems, Nursing Station apps,
+                    ICU tools, and patient management platforms. I focus on creating scalable,
+                    high-performance, and user-friendly solutions.
                 </motion.p>
 
                 <motion.div

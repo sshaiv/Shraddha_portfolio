@@ -43,12 +43,14 @@
 
 .info-card {
     background: white;
-    padding: 25px;
-    border-radius: 15px;
-    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+    padding: 15px;          /* was 25px */
+    border-radius: 10px;   /* was 15px */
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
     transition: all 0.3s ease;
     text-align: center;
+    font-size: 14px;       /* text smaller */
 }
+
 
 .info-card:hover {
     transform: translateY(-5px);
@@ -111,6 +113,7 @@
     padding: 40px;
     border-radius: 20px;
     box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    height: 80%;
 }
 
 .contact-form {

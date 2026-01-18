@@ -26,40 +26,44 @@ const Projects = ({ setActiveSection }) => {
     const projects = [
         {
             id: 1,
-            title: 'E-commerce Platform',
-            category: 'Full Stack',
-            description: 'A modern e-commerce platform with real-time inventory management and payment processing.',
-            technologies: ['React', 'Node.js', 'MongoDB', 'Stripe'],
+            title: 'Nursing Station Dashboard',
+            category: 'Healthcare Web App',
+            description:
+                'A web-based Nursing Station application that helps ward nurses efficiently manage and update patient records with a responsive and intuitive UI.',
+            technologies: ['Next.js', 'Redux', 'Tailwind CSS', 'REST APIs'],
             image: 'project1',
             liveLink: '#',
             githubLink: '#'
         },
         {
             id: 2,
-            title: 'Task Management App',
-            category: 'Frontend',
-            description: 'Collaborative task management application with drag-and-drop functionality.',
-            technologies: ['React', 'Redux', 'Firebase', 'Material-UI'],
+            title: 'Electronic Medical Record (EMR) System',
+            category: 'Healthcare System',
+            description:
+                'A comprehensive EMR system designed for doctors to manage patient examinations, reports, and medical history with secure data handling.',
+            technologies: ['Next.js', '.NET API', 'Node.js', 'MySQL'],
             image: 'project2',
             liveLink: '#',
             githubLink: '#'
         },
         {
             id: 3,
-            title: 'AI Content Generator',
-            category: 'AI/ML',
-            description: 'AI-powered content generation tool with custom templates and analytics.',
-            technologies: ['Python', 'React', 'OpenAI API', 'FastAPI'],
+            title: 'Patient Mobile Application',
+            category: 'Mobile App',
+            description:
+                'A Flutter-based mobile application that allows patients to access their medical records, appointments, and healthcare services easily.',
+            technologies: ['Flutter',  'REST APIs', 'Firebase'],
             image: 'project3',
             liveLink: '#',
             githubLink: '#'
         },
         {
             id: 4,
-            title: 'Health Tracker',
-            category: 'Mobile',
-            description: 'Cross-platform health and fitness tracking application.',
-            technologies: ['React Native', 'GraphQL', 'AWS', 'HealthKit'],
+            title: 'Doctor Mobile Application',
+            category: 'Mobile App',
+            description:
+                'A Doctor-focused mobile app that enables seamless access to patient records, consultation management, and real-time updates.',
+            technologies: ['Flutter', '.NET API', 'MySQL', 'REST APIs'],
             image: 'project4',
             liveLink: '#',
             githubLink: '#'
@@ -77,7 +81,7 @@ const Projects = ({ setActiveSection }) => {
                     className="section-header"
                 >
                     <h2 className="section-title">My Projects</h2>
-                    <p className="section-subtitle">Featured works</p>
+                    <p className="section-subtitle">Healthcare-focused solutions</p>
                 </motion.div>
 
                 <div className="projects-grid">

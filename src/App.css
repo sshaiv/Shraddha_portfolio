@@ -38,7 +38,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 80px;
+  scroll-padding-top: 20px;
 }
 
 body {
@@ -66,12 +66,12 @@ section {
   min-height: 100vh;
   padding: 100px 0;
   position: relative;
-  scroll-margin-top: 80px;
+  scroll-margin-top: 20px;
 }
 
 .section-header {
   text-align: center;
-  margin-bottom: 60px;
+  margin-bottom: 20px;
 }
 
 .section-title {
@@ -160,12 +160,13 @@ section {
 .footer {
   background: var(--dark-color);
   color: white;
-  padding: 40px 0;
+  padding: 30px 0;
   text-align: center;
+  height: 25px;
 }
 
 .footer p {
-  margin-bottom: 20px;
+  margin-bottom:50px;
   color: var(--text-light);
 }
 

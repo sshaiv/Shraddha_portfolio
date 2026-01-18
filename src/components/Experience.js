@@ -1,3 +1,4 @@
+
 // src/components/Experience.js
 import React, { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -27,38 +28,42 @@ const Experience = ({ setActiveSection }) => {
         {
             id: 1,
             type: 'work',
-            title: 'Senior Frontend Developer',
-            company: 'Tech Corp Inc.',
-            period: '2022 - Present',
-            description: 'Led frontend development for multiple high-traffic web applications using React and Next.js.',
-            technologies: ['React', 'TypeScript', 'Redux', 'GraphQL']
+            title: 'Software Programmer',
+            company: 'GSS Medonext, Indore',
+            period: 'Aug 2023 - Present',
+            description:
+                'Working on healthcare-based web and mobile applications including Nursing Station and EMR systems. Responsible for building scalable UIs, integrating APIs, and implementing real-time data workflows.',
+            technologies: ['Next.js', 'Flutter', 'Redux',  'REST APIs', 'Tailwind CSS']
         },
         {
             id: 2,
             type: 'work',
-            title: 'Full Stack Developer',
-            company: 'Digital Solutions Ltd.',
-            period: '2020 - 2022',
-            description: 'Developed and maintained full-stack applications using MERN stack.',
-            technologies: ['Node.js', 'Express', 'MongoDB', 'React']
+            title: 'Web Developer Intern',
+            company: 'Sync Interns (Virtual)',
+            period: 'Jul 2023 - Aug 2023',
+            description:
+                'Developed responsive and interactive web pages with a focus on performance, usability, and clean UI design.',
+            technologies: ['HTML', 'CSS', 'JavaScript', 'jQuery']
         },
         {
             id: 3,
             type: 'education',
-            title: 'MSc in Computer Science',
-            institution: 'Tech University',
-            period: '2018 - 2020',
-            description: 'Specialized in Web Technologies and Human-Computer Interaction.',
-            achievements: ['Graduated with Honors', 'Best Thesis Award']
+            title: 'B.Tech CSE',
+            institution: 'Sri Aurobindo Institute of Technology, Indore',
+            period: '2020 - 2024',
+            description:
+                'Completed B.Tech in Computer Science Engineering with a strong foundation in software development, data structures, and web technologies.',
+            achievements: ['CGPA: 7.89', 'Final Year Graduate']
         },
         {
             id: 4,
             type: 'education',
-            title: 'BSc in Software Engineering',
-            institution: 'State University',
-            period: '2014 - 2018',
-            description: 'Focus on software development methodologies and web technologies.',
-            achievements: ['Dean\'s List', 'Programming Competition Winner']
+            title: 'Higher Secondary (12th)',
+            institution: 'PHSS',
+            period: '2019-2020',
+            description:
+                'Completed Higher Secondary with PCM (Physics,Chemistry,Maths).',
+            achievements: ['CGPA: 7.20', ]
         }
     ];
 

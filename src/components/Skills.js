@@ -1,7 +1,7 @@
+
 // src/components/Skills.js
 import React, { useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
-
 
 const Skills = ({ setActiveSection }) => {
     const sectionRef = useRef(null);
@@ -25,25 +25,29 @@ const Skills = ({ setActiveSection }) => {
 
     const skills = {
         frontend: [
-            { name: 'React', level: 95 },
-            { name: 'JavaScript', level: 90 },
-            { name: 'TypeScript', level: 85 },
-            { name: 'HTML/CSS', level: 95 },
-            { name: 'Next.js', level: 80 }
+            { name: 'Next.js', level: 85 },
+            { name: 'React.js', level: 80 },
+            { name: 'HTML', level: 90 },
+            { name: 'CSS', level: 88 },
+            { name: 'Tailwind CSS', level: 85 },
+            { name: 'JavaScript', level: 85 }
+        ],
+        mobile: [
+            { name: 'Flutter', level: 85 },
+            { name: 'BLoC Architecture', level: 35 },
+            { name: 'State Management', level: 35 }
         ],
         backend: [
-            { name: 'Node.js', level: 88 },
-            { name: 'Python', level: 75 },
-            { name: 'MongoDB', level: 82 },
-            { name: 'PostgreSQL', level: 78 },
-            { name: 'GraphQL', level: 70 }
+            { name: 'Node.js', level: 75 },
+            { name: '.NET APIs', level: 50 },
+            { name: 'MySQL', level: 75 },
+            { name: 'REST APIs', level: 50 }
         ],
         tools: [
-            { name: 'Git', level: 90 },
-            { name: 'Docker', level: 75 },
-            { name: 'AWS', level: 70 },
-            { name: 'Figma', level: 85 },
-            { name: 'CI/CD', level: 80 }
+            { name: 'Git & GitHub', level: 85 },
+            { name: 'Postman', level: 85 },
+            { name: 'VS Code', level: 90 },
+            { name: 'Figma', level: 75 }
         ]
     };
 
@@ -58,7 +62,7 @@ const Skills = ({ setActiveSection }) => {
                     className="section-header"
                 >
                     <h2 className="section-title">My Skills</h2>
-                    <p className="section-subtitle">Technical expertise</p>
+                    <p className="section-subtitle">Technologies I work with</p>
                 </motion.div>
 
                 <div className="skills-container">
@@ -71,7 +75,10 @@ const Skills = ({ setActiveSection }) => {
                             transition={{ delay: categoryIndex * 0.2, duration: 0.5 }}
                             viewport={{ once: true }}
                         >
-                            <h3 className="category-title">{category.charAt(0).toUpperCase() + category.slice(1)}</h3>
+                            <h3 className="category-title">
+                                {category.charAt(0).toUpperCase() + category.slice(1)}
+                            </h3>
+
                             <div className="skills-list">
                                 {skillList.map((skill, index) => (
                                     <motion.div
@@ -86,12 +93,17 @@ const Skills = ({ setActiveSection }) => {
                                             <span className="skill-name">{skill.name}</span>
                                             <span className="skill-level">{skill.level}%</span>
                                         </div>
+
                                         <div className="skill-bar">
                                             <motion.div
                                                 className="skill-progress"
                                                 initial={{ width: 0 }}
                                                 whileInView={{ width: `${skill.level}%` }}
-                                                transition={{ delay: index * 0.1 + categoryIndex * 0.2 + 0.3, duration: 1, type: "spring" }}
+                                                transition={{
+                                                    delay: index * 0.1 + categoryIndex * 0.2 + 0.3,
+                                                    duration: 1,
+                                                    type: "spring"
+                                                }}
                                                 viewport={{ once: true }}
                                             ></motion.div>
                                         </div>
@@ -111,13 +123,13 @@ const Skills = ({ setActiveSection }) => {
                 >
                     <h3>Additional Skills</h3>
                     <div className="additional-skills">
-                        <span className="skill-tag">Agile/Scrum</span>
+                        <span className="skill-tag">Healthcare Systems</span>
+                        <span className="skill-tag">EMR Development</span>
+                        <span className="skill-tag">Nursing Dashboards</span>
                         <span className="skill-tag">Responsive Design</span>
-                        <span className="skill-tag">UI/UX Design</span>
-                        <span className="skill-tag">Testing</span>
-                        <span className="skill-tag">REST APIs</span>
-                        <span className="skill-tag">Webpack</span>
-                        <span className="skill-tag">Sass</span>
+                        <span className="skill-tag">API Integration</span>
+                        <span className="skill-tag">Real-Time Data Handling</span>
+                        <span className="skill-tag">UI/UX</span>
                         <span className="skill-tag">Redux</span>
                     </div>
                 </motion.div>

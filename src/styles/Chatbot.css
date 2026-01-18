@@ -260,6 +260,82 @@
 .send-icon {
     font-size: 1.2rem;
 }
+.chatbot-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 16px;
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    color: white;
+    border-radius: 12px 12px 0 0;
+}
+
+.chatbot-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.bot-avatar {
+    background: rgba(255, 255, 255, 0.2);
+    padding: 8px;
+    border-radius: 50%;
+    font-size: 18px;
+}
+
+.chatbot-title h3 {
+    margin: 0;
+    font-size: 16px;
+}
+
+.status {
+    font-size: 12px;
+    color: #d1fae5;
+}
+
+.close-btn {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    color: white;
+    font-size: 18px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.close-btn:hover {
+    background: rgba(255, 255, 255, 0.35);
+    transform: rotate(90deg);
+}
+.quick-replies-container {
+    overflow-x: auto;          /* enable horizontal scroll */
+    padding: 10px 0;
+    margin: 10px 0;
+}
+
+.quick-replies {
+    display: flex;
+    gap: 10px;
+    flex-wrap: nowrap;         /* keep in single line */
+}
+
+.quick-reply {
+    background: #6366f1;
+    color: white;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 20px;
+    cursor: pointer;
+    white-space: nowrap;       /* prevent text wrapping */
+    transition: all 0.2s ease;
+}
+
+.quick-reply:hover {
+    background: #8b5cf6;
+    transform: scale(1.05);
+}
 
 @keyframes messageAppear {
     from {

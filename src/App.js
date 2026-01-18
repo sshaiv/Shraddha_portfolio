@@ -48,12 +48,8 @@ function App() {
       </main>
       <Chatbot />
       <footer className="footer">
-        <p>© {new Date().getFullYear()} My Portfolio. All rights reserved.</p>
-        <div className="social-links">
-          <a href="#" className="social-icon">LinkedIn</a>
-          <a href="#" className="social-icon">GitHub</a>
-          <a href="#" className="social-icon">Twitter</a>
-        </div>
+        <p>© {new Date().getFullYear()} Shraddha Shaiv Portfolio. All rights reserved.</p>
+       
       </footer>
     </div>
   );
