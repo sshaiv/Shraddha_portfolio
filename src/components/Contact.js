@@ -18,9 +18,12 @@ const Contact = ({ setActiveSection }) => {
   const [submitStatus, setSubmitStatus] = useState(null);
   const [errors, setErrors] = useState({});
 
+  // ✅ Initialize EmailJS ONCE
   useEffect(() => {
-   emailjs.init("6i_N-r0zcw8Vv7wjQ"); // do this once
+    emailjs.init("6i_N-r0zcw8Vv7wjQ"); // Your Public Key
+  }, []);
 
+  useEffect(() => {
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
@@ -60,12 +63,6 @@ const Contact = ({ setActiveSection }) => {
       setErrors((prev) => ({ ...prev, [name]: "" }));
     }
   };
-// 1️⃣ Initialize once (useEffect)
-useEffect(() => {
-  emailjs.init("6i_N-r0zcw8Vv7wjQ"); // your real Public Key
-}, []);
-
-
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -75,27 +72,30 @@ useEffect(() => {
     setSubmitStatus(null);
 
     try {
-      // Send message to YOU
-    // 2️⃣ Send email (handleSubmit)
-await emailjs.send(
-  "service_rdqgaqr",  // your Service ID from EmailJS
-  "Welcome",          // your Template ID from EmailJS
-  {
-    from_name: formData.name,
-    from_email: formData.email,
-    subject: formData.subject,
-    message: formData.message,
-  }
-);
-
+      // ✅ SEND EMAIL TO YOU
       await emailjs.send(
         "service_rdqgaqr",
-        "thank_you_auto_reply", // template for auto-reply
+        "template_xw2l0lt",
         {
-          to_name: formData.name,
-          to_email: formData.email,
-        },
-        "6i_N-r0zcw8Vv7wjQ"
+          from_name: formData.name,
+          from_email: formData.email,
+          subject: formData.subject,
+          message: formData.message,
+          to_email: "shaivshraddha@gmail.com"
+        }
+      );
+
+      // ✅ AUTO-REPLY TO USER (optional)
+      await emailjs.send(
+        "service_rdqgaqr",
+        "template_hkhxfwa",
+        {
+          from_name: formData.name,
+          from_email: "shaivshraddha@gmail.com",
+          subject: formData.subject,
+          message: formData.message,
+          to_email: formData.email
+        }
       );
 
       setSubmitStatus("success");
@@ -117,7 +117,7 @@ await emailjs.send(
       icon: "📧",
       title: "Email",
       value: "shaivshraddha@gmail.com",
-      link: "mailto:yourmail@example.com",
+      link: "mailto:shaivshraddha@gmail.com",
     },
     {
       icon: "📍",
@@ -136,7 +136,6 @@ await emailjs.send(
   return (
     <section id="contact" className="contact-section" ref={sectionRef}>
       <div className="container">
-        {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: -30 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -146,14 +145,11 @@ await emailjs.send(
         >
           <h2 className="section-title">Get in Touch!!</h2>
           <p className="section-subtitle">
-            {" "}
-            I’m open to job opportunities, freelance projects, and
-            collaborations. Feel free to drop a message anytime.
+            I’m open to job opportunities, freelance projects, and collaborations.
           </p>
         </motion.div>
 
         <div className="contact-content">
-          {/* Left Side Info */}
           <motion.div
             className="contact-info"
             initial={{ opacity: 0, x: -30 }}
@@ -173,7 +169,6 @@ await emailjs.send(
               ))}
             </div>
 
-            {/* Social Links */}
             <div className="social-contact">
               <h4>Connect With Me</h4>
               <div className="social-icons">
@@ -198,7 +193,6 @@ await emailjs.send(
             </div>
           </motion.div>
 
-          {/* Right Side Form */}
           <motion.div
             className="contact-form-container"
             initial={{ opacity: 0, x: 30 }}
@@ -206,11 +200,7 @@ await emailjs.send(
             transition={{ duration: 0.6 }}
             viewport={{ once: true }}
           >
-            <form
-              ref={formRef}
-              onSubmit={handleSubmit}
-              className="contact-form"
-            >
+            <form ref={formRef} onSubmit={handleSubmit} className="contact-form">
               <div className="form-group">
                 <input
                   type="text"
@@ -278,9 +268,7 @@ await emailjs.send(
               </motion.button>
 
               {submitStatus === "success" && (
-                <div className="alert success">
-                  ✅ Message sent successfully!
-                </div>
+                <div className="alert success">✅ Message sent successfully!</div>
               )}
 
               {submitStatus === "error" && (
