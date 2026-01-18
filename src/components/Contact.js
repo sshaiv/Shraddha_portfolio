@@ -19,7 +19,7 @@ const Contact = ({ setActiveSection }) => {
   const [errors, setErrors] = useState({});
 
   useEffect(() => {
-    emailjs.init("YOUR_PUBLIC_KEY"); // Replace with your EmailJS public key
+   emailjs.init("6i_N-r0zcw8Vv7wjQ"); // do this once
 
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -60,6 +60,12 @@ const Contact = ({ setActiveSection }) => {
       setErrors((prev) => ({ ...prev, [name]: "" }));
     }
   };
+// 1️⃣ Initialize once (useEffect)
+useEffect(() => {
+  emailjs.init("6i_N-r0zcw8Vv7wjQ"); // your real Public Key
+}, []);
+
+
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -70,18 +76,17 @@ const Contact = ({ setActiveSection }) => {
 
     try {
       // Send message to YOU
-      await emailjs.send(
-        "service_rdqgaqr", // your Service ID
-        "contact_to_me", // template you created for receiving emails
-        {
-          from_name: formData.name,
-          from_email: formData.email,
-          subject: formData.subject,
-          message: formData.message,
-          to_name: "Shraddha",
-        },
-        "YOUR_PUBLIC_KEY" // replace with your Public Key
-      );
+    // 2️⃣ Send email (handleSubmit)
+await emailjs.send(
+  "service_rdqgaqr",  // your Service ID from EmailJS
+  "Welcome",          // your Template ID from EmailJS
+  {
+    from_name: formData.name,
+    from_email: formData.email,
+    subject: formData.subject,
+    message: formData.message,
+  }
+);
 
       await emailjs.send(
         "service_rdqgaqr",
@@ -90,7 +95,7 @@ const Contact = ({ setActiveSection }) => {
           to_name: formData.name,
           to_email: formData.email,
         },
-        "YOUR_PUBLIC_KEY"
+        "6i_N-r0zcw8Vv7wjQ"
       );
 
       setSubmitStatus("success");
